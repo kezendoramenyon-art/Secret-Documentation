@@ -1,0 +1,997 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080d25;
+    color: #fff5fa;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   2. START SCREEN
+========================================= */
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 50% 35%,
+            rgba(116, 91, 164, 0.35),
+            transparent 35%),
+        linear-gradient(145deg,
+            #080d25,
+            #202448 55%,
+            #3d294d);
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.start-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.start-content {
+    width: 100%;
+    max-width: 650px;
+    animation: introAppear 1.5s ease both;
+}
+
+.intro-stars {
+    margin-bottom: 30px;
+    color: #ffd8ef;
+    font-size: 25px;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px #ffb7dd;
+    animation: starGlow 3s ease-in-out infinite alternate;
+}
+
+.intro-subtitle {
+    color: #f6badb;
+    font-size: 11px;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+}
+
+.start-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 9vw, 100px);
+    line-height: 0.95;
+    font-weight: 600;
+
+    color: #ffe4f1;
+
+    text-shadow:
+        0 0 15px rgba(255, 170, 217, 0.4),
+        0 0 40px rgba(255, 130, 200, 0.2);
+}
+
+.intro-description {
+    margin: 30px auto;
+    max-width: 430px;
+    color: #ded3e8;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.main-button {
+    padding: 15px 35px;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #f6b7d5, #d987b8);
+    color: #381d39;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    box-shadow: 0 0 30px rgba(245, 160, 210, 0.3);
+
+    transition: 0.35s ease;
+}
+
+.main-button span {
+    margin-left: 8px;
+}
+
+.main-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 45px rgba(255, 170, 220, 0.6);
+}
+
+.start-status {
+    margin-top: 25px;
+    color: #bcb1ce;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   3. ANIMASI DASAR
+========================================= */
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes starGlow {
+    from {
+        opacity: 0.55;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================================
+   4. OPENING SECTION
+========================================= */
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.opening {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at 50% 40%,
+            rgba(133, 90, 148, 0.25),
+            transparent 45%),
+        linear-gradient(160deg,
+            #10152f,
+            #282443 65%,
+            #493047);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1.3s ease,
+        visibility 1.3s ease;
+}
+
+.opening.leaving {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.opening-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    animation: introAppear 1.3s ease both;
+}
+
+.opening-label {
+    margin-bottom: 14px;
+    color: #efb7d7;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.opening-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 6vw, 55px);
+    font-weight: 600;
+    color: #ffe5f3;
+}
+
+.opening-description {
+    margin-top: 12px;
+    color: #d7c8dd;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   5. ENVELOPE
+========================================= */
+
+.envelope-button {
+    position: relative;
+    display: block;
+
+    width: min(310px, 80vw);
+    height: 205px;
+
+    margin: 65px auto 20px;
+
+    background: transparent;
+    perspective: 1000px;
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+
+    overflow: visible;
+
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.3));
+}
+
+.envelope .back {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(135deg, #f8c9df, #d989b4);
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.envelope .front {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(145deg, #f5b9d3, #d986b3);
+
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 0 0 8px 8px;
+    z-index: 4;
+}
+
+.envelope .flap {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(135deg, #ffe1ed, #eaa4c7);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 58%
+    );
+
+    transform-origin: top center;
+    transform: rotateX(0deg);
+
+    transition:
+        transform 1s ease,
+        z-index 0.3s ease;
+
+    z-index: 5;
+    backface-visibility: visible;
+}
+
+.envelope-button.opened .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope .seal {
+    position: absolute;
+
+    width: 48px;
+    height: 48px;
+
+    top: 43%;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffb4d0, #b83770);
+
+    color: #fff0f5;
+    font-size: 23px;
+
+    box-shadow:
+        0 0 0 4px rgba(255, 220, 235, 0.35),
+        0 5px 15px rgba(70, 15, 45, 0.3);
+
+    z-index: 6;
+    transition: opacity 0.4s ease;
+}
+
+.envelope-button.opened .seal {
+    opacity: 0;
+}
+
+.letter-peek {
+    position: absolute;
+
+    left: 10%;
+    bottom: 15px;
+
+    width: 80%;
+    height: 145px;
+
+    padding-top: 30px;
+
+    background: #fff5f8;
+    border-radius: 5px;
+
+    color: #b34c82;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 700;
+
+    z-index: 2;
+
+    transition: transform 1s ease;
+}
+
+.envelope-button.opened .letter-peek {
+    transform: translateY(-105px);
+}
+
+.envelope-button:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.envelope-button.opened:hover {
+    transform: none;
+}
+
+.envelope-hint {
+    margin-top: 30px;
+    color: #d9c6db;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   6. GARDEN SECTION
+========================================= */
+
+.garden {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #080d28 0%,
+        #172747 48%,
+        #34466a 75%,
+        #142b36 100%
+    );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
+
+.garden.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* Canvas Three.js */
+
+#gardenCanvas {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+
+    outline: none;
+    touch-action: none;
+}
+
+
+/* Lapisan gelap tepi layar */
+
+.vignette {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 35%,
+        rgba(3, 7, 25, 0.25) 75%,
+        rgba(3, 7, 20, 0.55) 100%
+    );
+}
+
+
+/* =========================================
+   7. JUDUL TAMAN
+========================================= */
+
+.garden-heading {
+    position: absolute;
+
+    top: 35px;
+    left: 50%;
+
+    width: 90%;
+    transform: translateX(-50%);
+
+    z-index: 5;
+    text-align: center;
+
+    pointer-events: none;
+}
+
+.garden-subtitle {
+    margin-bottom: 7px;
+
+    color: #f8c7e1;
+    font-size: 9px;
+    letter-spacing: 5px;
+}
+
+.garden-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 600;
+
+    color: #ffe5f4;
+
+    text-shadow:
+        0 0 15px rgba(255, 190, 225, 0.6),
+        0 0 35px rgba(255, 160, 210, 0.3);
+}
+
+.garden-heading > p:last-child {
+    margin-top: 5px;
+
+    color: #d9d1e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   8. LOVE MESSAGE CARD
+========================================= */
+
+.love-card {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    z-index: 8;
+
+    width: min(650px, 88vw);
+    max-height: min(65vh, 600px);
+
+    padding: 30px 35px;
+
+    overflow-y: auto;
+
+    border: 1px solid rgba(255, 202, 232, 0.28);
+    border-radius: 22px;
+
+    background: rgba(16, 21, 49, 0.78);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 60px rgba(0, 0, 0, 0.25),
+        0 0 35px rgba(238, 151, 207, 0.1);
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translate(-50%, -45%) scale(0.88);
+
+    visibility: hidden;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.love-card.visible {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card-decoration {
+    color: #f6a9d0;
+    font-size: 18px;
+    letter-spacing: 10px;
+}
+
+.card-subtitle {
+    margin-top: 12px;
+
+    color: #f3a9d1;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.love-card h2 {
+    margin: 12px 0 18px;
+
+    color: #ffd2e8;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: 700;
+}
+
+.love-message {
+    color: #f3eaf2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.2vw, 20px);
+    line-height: 1.9;
+
+    white-space: pre-line;
+}
+
+.card-signature {
+    margin-top: 25px;
+
+    color: #d7c7df;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.card-signature span {
+    display: block;
+
+    color: #f5afd3;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+
+/* Scrollbar kartu */
+
+.love-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.love-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.love-card::-webkit-scrollbar-thumb {
+    background: #e99ac5;
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   9. PETUNJUK TAMAN
+========================================= */
+
+.garden-bottom {
+    position: absolute;
+
+    bottom: 20px;
+    left: 50%;
+
+    width: 90%;
+    transform: translateX(-50%);
+
+    z-index: 5;
+    text-align: center;
+
+    pointer-events: none;
+
+    color: #f4dced;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    text-shadow: 0 2px 8px #080d25;
+}
+
+.garden-bottom span {
+    display: block;
+    margin-top: 6px;
+
+    color: #c8c3d8;
+    font-size: 9px;
+}
+
+
+/* =========================================
+   10. MUSIC PANEL
+========================================= */
+
+.music-panel {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 14px;
+
+    border: 1px solid rgba(255, 210, 235, 0.2);
+    border-radius: 40px;
+
+    background: rgba(17, 21, 48, 0.75);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.music-icon {
+    color: #ffb9db;
+    font-size: 19px;
+}
+
+.music-title {
+    color: #ffe2ef;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+#musicStatus {
+    margin-top: 2px;
+
+    color: #c9b9d2;
+    font-size: 8px;
+}
+
+#musicToggle {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #f5b7d5, #d987b8);
+
+    color: #3b2140;
+    font-size: 13px;
+
+    transition: 0.3s ease;
+}
+
+#musicToggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 177, 220, 0.5);
+}
+
+
+/* YouTube player tetap ada tetapi tersembunyi */
+
+#youtubePlayer {
+    position: fixed;
+
+    width: 1px;
+    height: 1px;
+
+    left: -10px;
+    bottom: -10px;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   11. TRANSITION FLASH
+========================================= */
+
+#flash {
+    position: fixed;
+    inset: 0;
+
+    z-index: 500;
+
+    background: #fff0f8;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease;
+}
+
+#flash.active {
+    opacity: 0.8;
+}
+
+
+/* =========================================
+   12. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .intro-subtitle {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .intro-description {
+        font-size: 11px;
+    }
+
+    .main-button {
+        padding: 14px 28px;
+        font-size: 11px;
+    }
+
+    .opening-content h2 {
+        font-size: 39px;
+    }
+
+    .envelope-button {
+        width: min(280px, 82vw);
+        height: 180px;
+        margin-top: 55px;
+    }
+
+    .garden-heading {
+        top: 85px;
+    }
+
+    .garden-heading h1 {
+        font-size: 40px;
+    }
+
+    .garden-heading > p:last-child {
+        font-size: 9px;
+    }
+
+    .love-card {
+        width: 90vw;
+        max-height: 58vh;
+        padding: 24px 20px;
+        border-radius: 17px;
+    }
+
+    .love-card h2 {
+        font-size: 25px;
+    }
+
+    .love-message {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .garden-bottom {
+        bottom: 13px;
+        font-size: 9px;
+    }
+
+    .garden-bottom span {
+        font-size: 8px;
+    }
+
+    .music-panel {
+        top: 12px;
+        right: 12px;
+        padding: 8px 11px;
+    }
+
+    .music-title {
+        font-size: 8px;
+    }
+
+    #musicStatus {
+        font-size: 7px;
+    }
+}
+
+
+/* =========================================
+   13. SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .start-content h1 {
+        font-size: 53px;
+    }
+
+    .opening-content h2 {
+        font-size: 34px;
+    }
+
+    .garden-heading h1 {
+        font-size: 34px;
+    }
+
+    .love-card {
+        padding: 20px 15px;
+    }
+
+    .love-card h2 {
+        font-size: 22px;
+    }
+
+    .love-message {
+        font-size: 15px;
+    }
+
+    .music-panel {
+        transform: scale(0.9);
+        transform-origin: top right;
+    }
+}
+
+
+/* =========================================
+   14. REDUCE MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* Mengecilkan judul halaman pembuka anniversary */
+.start-content h1 {
+    font-size: clamp(30px, 4vw, 44px) !important;
+    line-height: 1.15 !important;
+    max-width: 750px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* Tampilan pada layar HP */
+@media (max-width: 600px) {
+    .start-content h1 {
+        font-size: 27px !important;
+        line-height: 1.2 !important;
+    }
+}
+
+/* Memperbesar teks pendukung halaman pembuka */
+.intro-description {
+    font-size: 14px !important;
+    line-height: 1.8;
+}
+
+/* Ukuran teks tombol */
+.main-button {
+    font-size: 14px !important;
+}
+
+/* Tulisan Made with love */
+.start-content > p:last-child {
+    font-size: 12px !important;
+}
+
+/* Menyesuaikan ukuran pada layar HP */
+@media (max-width: 600px) {
+    .intro-description {
+        font-size: 13px !important;
+    }
+
+    .main-button {
+        font-size: 13px !important;
+    }
+
+    .start-content > p:last-child {
+        font-size: 11px !important;
+    }
+}

@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secret Documentation ♥</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         1. HALAMAN PEMBUKA
+    ====================================== -->
+    <div id="startScreen" class="start-screen">
+
+        <div class="start-content">
+            <div class="intro-stars">✦　✧　⋆　✧　✦</div>
+
+            <p class="intro-subtitle">A LITTLE SURPRISE FOR YOU</p>
+
+            <h1>Happy Anniversary 3 Th Sayangku Cintaku Cantiku Bageur Pinter Sholehah❤️</h1>
+
+            <p class="intro-description">
+                Akuu Punyaa Sesuatuu Yangg Spesial Nihh Buat kamuu, Semogaa Sukaa Yaa Cantikk Meskipun Gaseberapa Harganya Hehee...
+            </p>
+
+            <button id="startButton" class="main-button">
+                Dibukaa Yaa Cantikkk ❤️</span>
+            </button>
+
+            <p id="startStatus" class="start-status">
+                Made In Ndee Bangett, Buatt Cantikknya Akuu
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         2. HALAMAN UTAMA
+    ====================================== -->
+    <main id="app">
+
+        <!-- INTRO & AMPLOP -->
+        <section id="opening" class="opening">
+
+            <div class="opening-content">
+
+                <p class="opening-label">A LETTER FOR YOU</p>
+
+                <h2>To My Favorite Person In The World 💖</h2>
+
+                <p class="opening-description">
+                    DIBACAA YAA LANGKAH-LANGKAHNYA
+                </p>
+
+                <button id="openButton" class="envelope-button"
+                    aria-label="Buka amplop">
+
+                    <div class="letter-peek">
+                        <span>For My Love 💖</span>
+                    </div>
+
+                    <div class="envelope">
+
+                        <div class="back"></div>
+
+                        <div class="front"></div>
+
+                        <div class="flap"></div>
+
+                        <div class="seal">
+                            ♥
+                        </div>
+
+                    </div>
+
+                </button>
+
+                <p class="envelope-hint">
+                    Klik amplopnya yaa, sayang...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             3. TAMAN BUNGA 3D
+        ====================================== -->
+        <section id="garden" class="garden hidden">
+
+            <!-- Canvas Three.js -->
+            <canvas id="gardenCanvas"></canvas>
+
+            <!-- Efek gelap di tepi layar -->
+            <div class="vignette"></div>
+
+            <!-- Judul taman -->
+            <div class="garden-heading">
+
+                <p class="garden-subtitle">
+                    OUR BEAUTIFUL JOURNEY
+                </p>
+
+                <h1>TARAAA SAMPEE JUGA AKHIRNYA</h1>
+
+                <p>
+                    A BEAUTIFUL PLACE FOR OUR BEAUTIFUL STORY
+                </p>
+
+            </div>
+
+
+            <!-- Kartu pesan anniversary -->
+            <article id="loveCard" class="love-card">
+
+                <div class="card-decoration">✦ ♥ ✦</div>
+
+                <p class="card-subtitle">
+                    HAPPY 3 TH ANNIVERSARY
+                </p>
+
+                <h2>READ THIS, OH MY WORLD</h2>
+
+                <div class="love-message">
+
+                    Aku nggak tau ke depannya bakal ada cerita apa lagi buat kita.
+                    Pasti nggak semuanya bakal selalu manis, pasti ada berantemnya, ada salah pahamnya, ada hari-hari di mana kita sama-sama capek.
+                    Tapi aku harap, sesulit apa pun nanti, kita tetep mau saling ngerti, saling dengerin, dan saling milih buat bertahan. 
+                    Jangan gampang nyerah cuma karena lagi ada masalah. Kita udah sejauh ini, masa mau kalah sama ego sendiri? Sayang banget dong, udah 3 tahun malah bubar cuma gara-gara siapa yang harus minta maaf duluan Wkwk.
+                    Semoga di tahun-tahun berikutnya kita bisa makin dewasa dalam hubungan ini, makin kuat, makin saling percaya, dan makin banyak hal yang bisa kita wujudin bareng.
+                    Semoga bukan cuma anniversary yang kita rayain, tapi juga banyak pencapaian, kebahagiaan, dan hal-hal kecil yang bikin kita bersyukur karena masih punya satu sama lain.
+                    Aku berharap kedepannya aku selalu bisa  terus nemenin kamu, dari hal-hal kecil sampai mimpi-mimpi besar kamu. Pengen jadi orang yang kamu cari waktu lagi seneng maupun sedih.
+                    Pengen terus bikin kenangan bareng kamu, sampai nanti kita bisa ketawa-ketawa sambil bilang, "Gila ya, dulu kita bisa-bisanya berantem gara-gara hal sekecil itu."
+                    Pokoknya, makasih udah jadi bagian dari hidup aku selama 3 tahun ini. Semoga ini bukan cuma 3 tahun pertama, tapi jadi awal dari banyak tahun berikutnya yang bakal kita lewatin bareng.
+                    I love you infinity and beyond, sayangkuuu cintakuuu manisskuuuu semestakuuuu duniakuuu cantikuuuu bageurrr pinterrr sholehahhh. Tetep jadi orang yang aku sayang, ya. 
+                    Aku juga bakal terus belajar jadi orang yang lebih baik buat kamu.
+                    Jangan bosen-bosen sama aku, karena aku masih punya banyak banget cinta buat kamu, dan kayaknya stoknya nggak bakal habis-habis.
+                    Happy anniversary 3 tahun, cintakuuu. Semoga kita terus bareng, terus saling sayang, dan kalau bisa, terus saling nyebelin satu sama lain sampai tua nanti. ❤️
+
+
+                </div>
+
+                <p class="card-signature">
+                    WITH ALL MY LOVEE 
+                    <span>FOREVER,EVER AND EVER YOURS❤️❤️❤️</span>
+                </p>
+
+                <div class="card-decoration">✧ ✦ ✧</div>
+
+            </article>
+
+
+            <!-- Petunjuk interaksi -->
+            <div class="garden-bottom">
+
+                <p>
+                    KAMU BISA SCROLL BUAT ZOOM IN/OUT DAN KELILING TAMANNYA SAYANGG
+                </p>
+
+                <span>COBAIN DEHH KLIK BUNGA-BUNGANYA / KUPU-KUPUNYA</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         4. KONTROL MUSIK
+    ====================================== -->
+    <aside class="music-panel">
+
+        <div class="music-info">
+
+            <span class="music-icon">♫</span>
+
+            <div>
+                <p class="music-title">Our Special Song</p>
+                <p id="musicStatus">Waiting for our moment...</p>
+            </div>
+
+        </div>
+
+        <button id="musicToggle"
+            aria-label="Putar atau jeda musik"
+            title="Putar atau jeda musik">
+            Ⅱ
+        </button>
+
+        <!-- YouTube Player -->
+        <div id="youtubePlayer"></div>
+
+    </aside>
+
+
+    <!-- =====================================
+         5. EFEK TRANSISI
+    ====================================== -->
+    <div id="flash"></div>
+
+
+    <!-- =====================================
+         6. YOUTUBE IFRAME API
+    ====================================== -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+
+    <!-- =====================================
+         7. JAVASCRIPT UTAMA
+    ====================================== -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
